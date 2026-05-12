@@ -25,10 +25,10 @@
                 <input type="text" id="edad" name="edad" required>
             </div>
 
-            <button type="submit">Guardar</button>
-            <button type="button">Eliminar</button>
-            <button type="button">Actualizar</button>
-            <button type="button">Consul</button>
+            <button type="submit">Guardar</button><br>
+            <button type="button">Eliminar</button><br>
+            <button type="button">Actualizar</button><br>
+            <button type="button">Consultar</button><br>
 
         </form>
     </div>
