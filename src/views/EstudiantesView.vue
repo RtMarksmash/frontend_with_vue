@@ -4,8 +4,8 @@
 
         <div class="components">
 
-            <FormularioEstudiantes/>
-            <TablaEstudiantes/>
+            <FormularioEstudiantes @actualizar-tabla="actualizarTabla"/>
+            <TablaEstudiantes ref="tablaEstudiantes"/>
 
         </div>
 
@@ -25,6 +25,11 @@ export default {
     components: {
         FormularioEstudiantes,
         TablaEstudiantes
+    },
+    methods: {
+        actualizarTabla() {
+            this.$refs.tablaEstudiantes.obtenerEstudiantes();
+        }
     }
 
 }

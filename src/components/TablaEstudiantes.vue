@@ -16,20 +16,12 @@
 
         <tbody>
 
-            <tr>
-                <td>001</td>
-                <td>david</td>
-                <td>acevedo</td>
-                <td>34</td>
+            <tr v-for="estudiante in estudiantes" :key="estudiante.codigo">
+                <td>{{ estudiante.codigo }}</td>
+                <td>{{ estudiante.nombre }}</td>
+                <td>{{ estudiante.apellido }}</td>
+                <td>{{ estudiante.edad }}</td>
             </tr>
-
-            <tr>
-                <td>002</td>
-                <td>alonso</td>
-                <td>mendez</td>
-                <td>54</td>
-            </tr>
-
         </tbody>
 
     </table>
@@ -38,4 +30,29 @@
 </template>
 
 <script>
+import axios from 'axios';
+
+export default {
+    name: 'TablaEstudiantes',
+    data() {
+        return {
+            estudiantes: []
+        }
+    },
+    methods: {
+        obtenerEstudiantes() {
+            axios.get('http://localhost:8080/api/estudiantes/listar')
+                .then(response => {
+                    this.estudiantes = response.data;
+                })
+                .catch(error => {
+                    console.error('Error al obtener los estudiantes:', error);
+                });
+        }
+    },
+    mounted() {
+        this.obtenerEstudiantes();
+    }
+}
+
 </script>
